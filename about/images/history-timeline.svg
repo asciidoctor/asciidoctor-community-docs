@@ -18,6 +18,10 @@ svg{--carmine:#e40046;--charcoal:#191919;--text:#24262b;--muted:#5d5d5d;--rule:#
 .year path{stroke:var(--rule);fill:none}
 .year text{font-family:Comfortaa,Roboto,sans-serif;font-size:21px;fill:var(--charcoal);text-anchor:end;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .gap{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;fill:#8e8e8e;text-anchor:end}
+.popularity .area{fill:var(--carmine);fill-opacity:.07}
+.popularity .curve{fill:none;stroke:var(--carmine);stroke-opacity:.4}
+.popularity circle{fill:#fff;stroke:var(--carmine)}
+.popularity text,.popularity-caption{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--carmine);text-anchor:end}
 .track path{fill:none;stroke:var(--lane);stroke-width:2.5;stroke-linecap:round}
 .track .skipped{stroke-dasharray:.1 6}
 .event{outline:none;cursor:default}
@@ -27,7 +31,7 @@ svg{--carmine:#e40046;--charcoal:#191919;--text:#24262b;--muted:#5d5d5d;--rule:#
 .event.highlight .dot{fill:var(--lane);stroke:#fff;stroke-width:2}
 .event .date{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:#8e8e8e;text-anchor:end}
 .event.highlight .title{font-weight:500;fill:var(--charcoal)}
-.event:hover .hit,.event:focus-visible .hit,.event.active .hit{fill:var(--panel)}
+.event:hover .hit,.event:focus-visible .hit,.event.active .hit{fill:rgba(25,25,25,.035)}
 .event:hover .link,.event:focus-visible .link,.event.active .link{stroke-opacity:.7}
 .event:hover .date,.event:focus-visible .date,.event.active .date{fill:var(--muted)}
 .event:focus-visible .hit{stroke:var(--lane);stroke-opacity:.6}
@@ -60,6 +64,16 @@ svg{--carmine:#e40046;--charcoal:#191919;--text:#24262b;--muted:#5d5d5d;--rule:#
 <g class="chip" data-lane="ecosystem" style="--lane:#43b929" role="button" tabindex="0" aria-pressed="false" aria-label="Highlight Ecosystem"><rect x="543.9" y="0.5" width="101.2" height="22" rx="11"/><circle cx="555.9" cy="11.5" r="4.5"/><text x="565.9" y="15.8">Ecosystem</text></g>
 <g class="chip" data-lane="community" style="--lane:#8e8e8e" role="button" tabindex="0" aria-pressed="false" aria-label="Highlight Project &amp; community"><rect x="650.1" y="0.5" width="157.4" height="22" rx="11"/><circle cx="662.1" cy="11.5" r="4.5"/><text x="672.1" y="15.8">Project &amp; community</text></g>
 </g>
+<g class="popularity" mask="url(#tail)" data-x="680">
+<path class="area" d="M820 1058.5L820 1058.5L819.9 1086.5L819.9 1114.5L819.8 1142.5L819.8 1170.5L819.7 1246.5L819.5 1274.5L819.5 1302.5L819.4 1330.5L819.4 1358.5L819.4 1386.5L819.4 1414.5L819.1 1490.5L817.4 1566.5L813.8 1642.5L812.1 1718.5L810.3 1746.5L810.2 1822.5L809.5 1850.5L809.3 1878.5L809.2 1906.5L807.5 1934.5L805.5 2010.5L805.2 2038.5L801.6 2066.5L795.6 2094.5L794.7 2170.5L792.2 2198.5L782.7 2226.5L774.9 2302.5L773.4 2330.5L765.3 2358.5L758.1 2434.5L756 2462.5L751.9 2490.5L751.7 2518.5L739.8 2594.5L727.1 2622.5L698.8 2698.5L697.4 2726.5L685.1 2802.5L680 2830.5V2880.5H820Z"/>
+<path class="curve" d="M820 1058.5L819.9 1086.5L819.9 1114.5L819.8 1142.5L819.8 1170.5L819.7 1246.5L819.5 1274.5L819.5 1302.5L819.4 1330.5L819.4 1358.5L819.4 1386.5L819.4 1414.5L819.1 1490.5L817.4 1566.5L813.8 1642.5L812.1 1718.5L810.3 1746.5L810.2 1822.5L809.5 1850.5L809.3 1878.5L809.2 1906.5L807.5 1934.5L805.5 2010.5L805.2 2038.5L801.6 2066.5L795.6 2094.5L794.7 2170.5L792.2 2198.5L782.7 2226.5L774.9 2302.5L773.4 2330.5L765.3 2358.5L758.1 2434.5L756 2462.5L751.9 2490.5L751.7 2518.5L739.8 2594.5L727.1 2622.5L698.8 2698.5L697.4 2726.5L685.1 2802.5L680 2830.5V2880.5"/>
+<circle cx="817.5" cy="1562.2" r="2.5"/><text x="811.5" y="1565.7">1 M</text>
+<circle cx="807.7" cy="1931.6" r="2.5"/><text x="801.7" y="1935.1">5 M</text>
+<circle cx="795.4" cy="2113.1" r="2.5"/><text x="789.4" y="2116.6">10 M</text>
+<circle cx="758.4" cy="2431.4" r="2.5"/><text x="752.4" y="2434.9">25 M</text>
+<circle cx="696.8" cy="2730.2" r="2.5"/><text x="690.8" y="2733.7">50 M</text>
+</g>
+<text class="popularity-caption" x="816" y="2872.5">Downloads of the asciidoctor gem (rubygems.org)</text>
 <g class="tracks" mask="url(#tail)">
 <g class="track" data-lane="asciidoc-py" style="--lane:#2c7fa2"><path d="M100 90.5V165.5"/><path class="skipped" d="M100 165.5V189.5"/><path d="M100 189.5V275.5"/><path class="skipped" d="M100 275.5V299.5"/><path d="M100 299.5V2880.5"/></g>
 <g class="track" data-lane="asciidoc" style="--lane:#191919"><path class="branch" d="M100 342.5C100 358.5 122 348.5 122 366.5"/><path d="M122 366.5V2880.5"/></g>

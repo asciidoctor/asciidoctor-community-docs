@@ -3,7 +3,8 @@
   "private": true,
   "description": "Tooling for the Asciidoctor community documentation",
   "scripts": {
-    "timeline": "node timeline/generate.js"
+    "timeline": "node timeline/generate.js",
+    "timeline:downloads": "node timeline/update-downloads.js"
   },
   "devDependencies": {
     "yaml": "^2.9.1"

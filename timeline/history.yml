@@ -26,6 +26,13 @@ description: >-
   A timeline of the major events of AsciiDoc's history, from the first public release of AsciiDoc.py
   to the AsciiDoc Language specification and the native implementations of Asciidoctor in JavaScript and Java.
 
+# Optional. Draws a series growing over time in the background of the SVG.
+# Run `npm run timeline:downloads` to refresh the data file.
+popularity:
+  label: Downloads of the asciidoctor gem (rubygems.org)
+  data: gem-downloads.json
+  milestones: [1000000, 5000000, 10000000, 25000000, 50000000]
+
 lanes:
   - id: asciidoc-py
     name: AsciiDoc.py

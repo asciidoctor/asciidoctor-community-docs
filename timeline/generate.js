@@ -32,6 +32,7 @@ const EVENT_HEIGHT = 28
 const LINE_HEIGHT = 18
 const TAIL_HEIGHT = 36
 const TITLE_SIZE = 14
+const POPULARITY_WIDTH = 140 // width of the popularity area at its maximum
 // Fonts served by the UI of docs.asciidoctor.org. Anywhere else, the fallback fonts are used.
 const FONT_BASE_URL = '/_/font'
 
@@ -109,7 +110,16 @@ function load () {
     return { ...event, date: match[0], year: +match[1], month: +match[2], day: +match[3], order: index }
   })
   events.sort((a, b) => a.date.localeCompare(b.date) || a.order - b.order)
-  return { ...data, lanes, events }
+  let popularity
+  if (data.popularity) {
+    if (!data.popularity.data) fail('popularity must reference a data file')
+    const file = path.resolve(path.dirname(input), data.popularity.data)
+    const points = JSON.parse(fs.readFileSync(file, 'utf8')).points
+    if (!Array.isArray(points) || !points.length) fail(`${data.popularity.data} has no points`)
+    points.sort((a, b) => a[0].localeCompare(b[0]))
+    popularity = { ...data.popularity, points }
+  }
+  return { ...data, lanes, events, popularity }
 }
 
 function layout ({ lanes, events }, top) {
@@ -168,6 +178,51 @@ function renderLegend (lanes) {
     x += width + 5
   }
   return { markup: out.join('\n'), height: y + LEGEND_LINE_HEIGHT }
+}
+
+// Value of a series of [date, value] points at the given date (linear interpolation, 0 before the first point).
+function valueAt (points, date) {
+  if (date < points[0][0]) return 0
+  const next = points.findIndex((point) => point[0] > date)
+  if (next === -1) return points[points.length - 1][1]
+  const [d0, v0] = points[next - 1]
+  const [d1, v1] = points[next]
+  return v0 + ((Date.parse(date) - Date.parse(d0)) / (Date.parse(d1) - Date.parse(d0))) * (v1 - v0)
+}
+
+function formatCount (value) {
+  if (value >= 1e6) return `${round(value / 1e6)} M`
+  if (value >= 1e3) return `${round(value / 1e3)} k`
+  return String(value)
+}
+
+// Area that grows from the right edge as the value of the series (e.g. downloads) increases over time.
+// The vertical axis follows the events, not a linear time scale, so only the trend is meaningful.
+function renderPopularity (popularity, rows, height) {
+  if (!popularity) return ''
+  const samples = rows
+    .filter((row) => row.type === 'event')
+    .map((row) => ({ y: row.cy, value: valueAt(popularity.points, row.event.date) }))
+  const max = Math.max(...samples.map((sample) => sample.value))
+  if (!max) return ''
+  const x = (value) => round(WIDTH - (value / max) * POPULARITY_WIDTH)
+  const first = samples.findIndex((sample) => sample.value > 0)
+  const visible = samples.slice(Math.max(first - 1, 0))
+  const curve = visible.map((sample) => `${x(sample.value)} ${sample.y}`).join('L')
+  const lastX = x(visible[visible.length - 1].value)
+  const out = [
+    `<path class="area" d="M${WIDTH} ${visible[0].y}L${curve}V${height}H${WIDTH}Z"/>`,
+    `<path class="curve" d="M${curve}V${height}"/>`,
+  ]
+  for (const milestone of popularity.milestones || []) {
+    const i = samples.findIndex((sample) => sample.value >= milestone)
+    if (i < 1) continue
+    const [a, b] = [samples[i - 1], samples[i]]
+    const y = round(a.y + ((milestone - a.value) / (b.value - a.value)) * (b.y - a.y))
+    out.push(`<circle cx="${x(milestone)}" cy="${y}" r="2.5"/><text x="${x(milestone) - 6}" y="${y + 3.5}">${formatCount(milestone)}</text>`)
+  }
+  const caption = popularity.label ? `\n<text class="popularity-caption" x="${WIDTH - 4}" y="${height - 8}">${esc(popularity.label)}</text>` : ''
+  return `<g class="popularity" mask="url(#tail)" data-x="${lastX}">\n${out.join('\n')}\n</g>${caption}`
 }
 
 function renderTracks (lanes, rows, height) {
@@ -244,6 +299,10 @@ svg{--carmine:#e40046;--charcoal:#191919;--text:#24262b;--muted:#5d5d5d;--rule:#
 .year path{stroke:var(--rule);fill:none}
 .year text{font-family:Comfortaa,Roboto,sans-serif;font-size:21px;fill:var(--charcoal);text-anchor:end;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .gap{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;fill:#8e8e8e;text-anchor:end}
+.popularity .area{fill:var(--carmine);fill-opacity:.07}
+.popularity .curve{fill:none;stroke:var(--carmine);stroke-opacity:.4}
+.popularity circle{fill:#fff;stroke:var(--carmine)}
+.popularity text,.popularity-caption{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--carmine);text-anchor:end}
 .track path{fill:none;stroke:var(--lane);stroke-width:2.5;stroke-linecap:round}
 .track .skipped{stroke-dasharray:.1 6}
 .event{outline:none;cursor:default}
@@ -253,7 +312,7 @@ svg{--carmine:#e40046;--charcoal:#191919;--text:#24262b;--muted:#5d5d5d;--rule:#
 .event.highlight .dot{fill:var(--lane);stroke:#fff;stroke-width:2}
 .event .date{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:#8e8e8e;text-anchor:end}
 .event.highlight .title{font-weight:500;fill:var(--charcoal)}
-.event:hover .hit,.event:focus-visible .hit,.event.active .hit{fill:var(--panel)}
+.event:hover .hit,.event:focus-visible .hit,.event.active .hit{fill:rgba(25,25,25,.035)}
 .event:hover .link,.event:focus-visible .link,.event.active .link{stroke-opacity:.7}
 .event:hover .date,.event:focus-visible .date,.event.active .date{fill:var(--muted)}
 .event:focus-visible .hit{stroke:var(--lane);stroke-opacity:.6}
@@ -428,6 +487,7 @@ function render (data) {
 <g class="legend">
 ${legend.markup}
 </g>
+${renderPopularity(data.popularity, rows, height)}
 <g class="tracks" mask="url(#tail)">
 ${renderTracks(lanes, rows, height)}
 </g>
