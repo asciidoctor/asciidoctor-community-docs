@@ -17,6 +17,11 @@ After editing that file, regenerate the SVG and the partial, then commit the res
  $ npm install
  $ npm run timeline
 
+The area drawn in the background of the timeline shows the downloads of the asciidoctor gem over time.
+To refresh its data ([.path]_timeline/gem-downloads.json_) before regenerating the timeline, run:
+
+ $ npm run timeline:downloads
+
 == Copyright and License
 
 Copyright (C) 2012-2020 Sarah White, Dan Allen, and the individual contributors to Asciidoctor.
