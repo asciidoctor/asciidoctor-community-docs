@@ -1,0 +1,11 @@
+{
+  "name": "asciidoctor-community-docs",
+  "private": true,
+  "description": "Tooling for the Asciidoctor community documentation",
+  "scripts": {
+    "timeline": "node timeline/generate.js"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

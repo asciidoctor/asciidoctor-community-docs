@@ -1,0 +1,478 @@
+# Source of the visual timeline and of the list of events shown on the History page.
+# Run `npm run timeline` to regenerate about/images/history-timeline.svg
+# and about/partials/history-timeline.adoc.
+#
+# In the list, title, description and link labels are interpreted as AsciiDoc.
+# In the SVG, they are shown as plain text.
+#
+# lanes   One vertical track per project. The order defines the position (left to right).
+#           id     unique identifier, referenced by events
+#           name   label shown in the legend
+#           color  color of the track and its events
+#           from   (optional) lane this one branches off from
+#
+# events  Sorted by date by the generator, so the order in this file does not matter
+#         (events sharing the same date keep the order of this file).
+#           date         YYYY-MM-DD
+#           lane         id of a lane
+#           title        short label, always visible
+#           description  (optional) details, shown when the event is hovered, focused or clicked
+#           by           (optional) people behind the event
+#           highlight    (optional) true for a major milestone
+#           links        (optional) list of { label, url }
+
+title: History of AsciiDoc and Asciidoctor
+description: >-
+  A timeline of the major events of AsciiDoc's history, from the first public release of AsciiDoc.py
+  to the AsciiDoc Language specification and the native implementations of Asciidoctor in JavaScript and Java.
+
+lanes:
+  - id: asciidoc-py
+    name: AsciiDoc.py
+    color: '#2c7fa2'
+  - id: asciidoc
+    name: AsciiDoc
+    color: '#191919'
+    from: asciidoc-py
+  - id: asciidoctor
+    name: Asciidoctor
+    color: '#e40046'
+    from: asciidoc-py
+  - id: asciidoctorj
+    name: AsciidoctorJ
+    color: '#ff7700'
+    from: asciidoctor
+  - id: asciidoctor-js
+    name: Asciidoctor.js
+    color: '#802392'
+    from: asciidoctor
+  - id: ecosystem
+    name: Ecosystem
+    color: '#43b929'
+    from: asciidoctor
+  - id: community
+    name: Project & community
+    color: '#8e8e8e'
+    from: asciidoctor
+
+events:
+  - date: 2002-11-25
+    lane: asciidoc-py
+    title: First public release of AsciiDoc.py (1.0)
+    by: Stuart Rackham
+    highlight: true
+  - date: 2002-11-25
+    lane: asciidoc-py
+    title: AsciiDoc.py project registered at SourceForge.net
+    description: The project is registered under the name asciidoc.
+  - date: 2002-11-25
+    lane: asciidoc-py
+    title: First publication of the AsciiDoc.py website
+    description: Published at http://www.methods.co.nz/asciidoc, written in AsciiDoc and powered by AsciiDoc.py.
+  - date: 2007-10-23
+    lane: asciidoc-py
+    title: AsciiDoc.py repository converted to Mercurial and moved to Google Code
+    links:
+      - label: Google Code archive
+        url: https://code.google.com/archive/p/asciidoc/
+
+  - date: 2012-03-01
+    lane: asciidoc
+    title: Dan Allen discovers AsciiDoc and posts about it to Google+
+    links:
+      - label: archived post
+        url: https://asciidoctor.org/news/2012/03/01/wow-asciidoc-is-incredible/
+  - date: 2012-04-03
+    lane: asciidoctor
+    title: First commit of asciidoc.rb, the Asciidoctor prototype
+    description: Committed to the repository of the Git website (git-scm.com).
+    by: Nick Hengeveld
+    highlight: true
+    links:
+      - label: commit
+        url: https://github.com/git/git-scm.com/commit/5a5edecfc2c4a1bcff86af432e062d2c6f860bed
+  - date: 2012-06-01
+    lane: asciidoctor
+    title: First commit to Asciidoctor
+    description: Based on the prototype written by Nick Hengeveld and others for the Git website (git-scm.com).
+    by: Ryan Waldron
+    links:
+      - label: commit
+        url: https://github.com/asciidoctor/asciidoctor/commit/67833eed5cb7a22499662f2d98734ef08ae61eca
+  - date: 2012-06-14
+    lane: asciidoctor
+    title: First release of Asciidoctor (0.0.1) to rubygems.org
+    by: Ryan Waldron
+    highlight: true
+    links:
+      - label: asciidoctor 0.0.1 on rubygems.org
+        url: https://rubygems.org/gems/asciidoctor/versions/0.0.1
+  - date: 2012-08-03
+    lane: asciidoctor
+    title: Asciidoctor replaces the asciidoc.rb prototype in git-scm.com
+    links:
+      - label: last version of the prototype
+        url: https://github.com/git/git-scm.com/blob/ab9efdc8d95c65b9e74954a4847de8b8f98486fb/lib/asciidoc.rb
+      - label: switch to Asciidoctor
+        url: https://github.com/git/git-scm.com/pull/582/commits/90d47b8a1f54e73431e5a2db088bb2b5d32545d4
+  - date: 2012-12-03
+    lane: asciidoc
+    title: asciidoc.org domain registered
+    by: Dan Allen
+  - date: 2012-12-10
+    lane: asciidoctor
+    title: Stuart Rackham gives his support for Asciidoctor
+    description: “Hat's off to anyone who can port AsciiDoc with reasonable fidelity.”
+  - date: 2012-12-27
+    lane: community
+    title: asciidoctor.org domain registered
+
+  - date: 2013-01-08
+    lane: asciidoctor
+    title: GitHub disables AsciiDoc rendering in GitHub repositories
+    description: The rendering is disabled due to security concerns with AsciiDoc.py.
+  - date: 2013-01-17
+    lane: asciidoctor
+    title: GitHub reenables AsciiDoc rendering using Asciidoctor
+    description: Asciidoctor is used instead of AsciiDoc.py to render AsciiDoc in GitHub repositories.
+    highlight: true
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/01/30/asciidoc-returns-to-github/
+  - date: 2013-01-30
+    lane: community
+    title: Asciidoctor transferred to the asciidoctor organization on GitHub
+    links:
+      - label: asciidoctor/asciidoctor
+        url: https://github.com/asciidoctor/asciidoctor
+  - date: 2013-01-30
+    lane: community
+    title: Initial Asciidoctor website published
+    description: Written in AsciiDoc and powered by Asciidoctor.
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/04/08/a-new-resource-for-asciidoc/
+  - date: 2013-02-04
+    lane: ecosystem
+    title: First release of the Asciidoctor Gradle Plugin
+    by: Andres Almiray and the Basel Hackergarten group
+  - date: 2013-02-18
+    lane: ecosystem
+    title: First release of the Asciidoctor Maven Plugin
+    by: Jason Porter
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/04/16/introducing-the-asciidoctor-maven-plugin/
+  - date: 2013-03-18
+    lane: asciidoctorj
+    title: First commit to AsciidoctorJ
+    by: Alex Soto
+    highlight: true
+  - date: 2013-04-11
+    lane: asciidoctorj
+    title: First release of AsciidoctorJ
+    description: The project was then named Asciidoctor Java integration.
+    by: Alex Soto
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/04/18/enjoy-the-magic-of-asciidoctor-in-java/
+  - date: 2013-04-16
+    lane: community
+    title: Project leadership transferred from Ryan Waldron to Dan Allen
+  - date: 2013-04-25
+    lane: asciidoctor
+    title: First release of Asciidoctor published by Dan Allen (0.1.2)
+    links:
+      - label: asciidoctor 0.1.2 on rubygems.org
+        url: https://rubygems.org/gems/asciidoctor/versions/0.1.2
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/04/25/asciidoctor-0-1-2-released/
+  - date: 2013-04-28
+    lane: ecosystem
+    title: Asciidoctor Maven Plugin switches to using AsciidoctorJ
+    description: AsciidoctorJ was then named Asciidoctor Java integration.
+    by: Jason Porter
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/04/28/asciidoctor-maven-plugin-0-1-2-released/
+  - date: 2013-05-18
+    lane: asciidoctor-js
+    title: Asciidoctor works in JavaScript for the first time
+    description: It converts the whole AsciiDoc Python user guide.
+    by: Dan Allen
+  - date: 2013-05-19
+    lane: asciidoctor-js
+    title: First commit of Asciidoctor.js
+    by: Dan Allen
+    highlight: true
+  - date: 2013-05-21
+    lane: asciidoctor-js
+    title: First working prototype of Asciidoctor.js
+    by: Dan Allen
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/05/21/asciidoctor-js-render-asciidoc-in-the-browser/
+  - date: 2013-05-31
+    lane: asciidoctor
+    title: Asciidoctor 0.1.3 released
+    description: This release marks a transition from implementing AsciiDoc to beginning to advance it.
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/05/31/asciidoctor-0-1-3-released/
+  - date: 2013-06-01
+    lane: ecosystem
+    title: First release of Asciidoclet
+    by: John Ericksen
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/06/03/asciidoclet-announcement/
+  - date: 2013-09-05
+    lane: asciidoctor
+    title: Asciidoctor 0.1.4 released
+    description: This release comes with an extension facility and numerous language enhancements.
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/09/05/asciidoctor-0-1-4-released/
+  - date: 2013-09-18
+    lane: ecosystem
+    title: First release of the Asciidoctor.js browser extension
+    description: The extension was then named Asciidoctor.js Live Preview.
+    by: Guillaume Grossetie
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2013/09/18/introducing-asciidoctor-js-live-preview/
+  - date: 2013-11-27
+    lane: asciidoc-py
+    title: Stuart Rackham approves moving AsciiDoc.py to GitHub
+    description: The source code moves to the asciidoc organization on GitHub.
+  - date: 2013-12-21
+    lane: asciidoc-py
+    title: AsciiDoc.py repository converted to Git and moved to GitHub
+    description: The repository is transferred to the asciidoc organization on GitHub.
+    links:
+      - label: asciidoc/asciidoc
+        url: https://github.com/asciidoc/asciidoc
+
+  - date: 2014-02-13
+    lane: ecosystem
+    title: First release of Asciidoctor Diagram
+    by: Pepijn Van Eeckhoudt
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2014/02/18/plain-text-diagrams-in-asciidoctor/
+  - date: 2014-07-29
+    lane: ecosystem
+    title: First release of Asciidoctor EPUB3
+    by: Dan Allen
+  - date: 2014-07-31
+    lane: asciidoctor-js
+    title: First release of Asciidoctor.js
+    by: Guillaume Grossetie
+  - date: 2014-08-12
+    lane: asciidoctor
+    title: Asciidoctor 1.5.0 released
+    description: This release introduces a modernized syntax for AsciiDoc.
+    highlight: true
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2014/08/12/asciidoctor-1-5-0-released/
+  - date: 2014-08-21
+    lane: asciidoctorj
+    title: AsciidoctorJ 1.5.0 released
+    description: First version of AsciidoctorJ released with its new name.
+    by: Alex Soto
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2014/08/21/asciidoctorj-1-5-0-released/
+  - date: 2014-08-23
+    lane: asciidoctor-js
+    title: Asciidoctor.js 1.5.0 released
+    description: This release reaches feature parity with Asciidoctor Ruby.
+    by: Guillaume Grossetie and Anthonny Quérouil
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2014/08/23/asciidoctor-js-1-5-0-released/
+  - date: 2014-09-04
+    lane: ecosystem
+    title: First release of Asciidoctor PDF
+    by: Dan Allen
+
+  - date: 2015-03-31
+    lane: asciidoc
+    title: asciidoc.org resolves to the main AsciiDoc.py website
+
+  - date: 2016-11-26
+    lane: asciidoctor
+    title: Asciidoctor gem downloaded over 1 million times
+
+  - date: 2017-11-06
+    lane: community
+    title: Asciidoctor gets a brand identity and an official logo
+    by: mmajko
+    highlight: true
+    links:
+      - label: asciidoctor/brand
+        url: https://github.com/asciidoctor/brand
+
+  - date: 2018-12-31
+    lane: community
+    title: Semantic versioning adopted by the Asciidoctor project
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2018/12/31/making-the-switch-to-semver/
+
+  - date: 2019-01-07
+    lane: asciidoc
+    title: Intent to launch an AsciiDoc specification announced
+    highlight: true
+    links:
+      - label: announcement
+        url: https://asciidoctor.org/news/2019/01/07/asciidoc-spec-proposal/
+  - date: 2019-03-22
+    lane: asciidoctor
+    title: First release of Asciidoctor 2
+    by: Dan Allen
+    highlight: true
+    links:
+      - label: announcement
+        url: https://github.com/asciidoctor/asciidoctor/releases/tag/v2.0.0
+  - date: 2019-04-24
+    lane: asciidoctorj
+    title: First release of AsciidoctorJ 2
+    by: Robert Panzer
+
+  - date: 2020-01-20
+    lane: ecosystem
+    title: First release of Asciidoctor EPUB3 under the leadership of Marat Radchenko
+  - date: 2020-07-21
+    lane: asciidoc
+    title: AsciiDoc Working Group officially formed
+    highlight: true
+    links:
+      - label: announcement
+        url: https://www.eclipse.org/lists/asciidoc-wg/msg00113.html
+  - date: 2020-12-13
+    lane: asciidoctor
+    title: Asciidoctor gem downloaded over 10 million times
+    highlight: true
+
+  - date: 2021-01-05
+    lane: community
+    title: New docs site for Asciidoctor launched
+    links:
+      - label: docs.asciidoctor.org
+        url: https://docs.asciidoctor.org
+  - date: 2021-03-03
+    lane: community
+    title: New project chat for Asciidoctor launched
+    description: The chat is hosted on zulipchat.com.
+    links:
+      - label: chat.asciidoctor.org
+        url: https://chat.asciidoctor.org
+
+  - date: 2018-07-04
+    lane: asciidoctor-js
+    title: Asciidoctor.js downloaded over 1 million times on npm
+    description: Downloads of the asciidoctor.js package, as reported by the npm registry.
+  - date: 2019-04-12
+    lane: asciidoctor-js
+    title: Asciidoctor.js 2.0.0 released
+    by: Guillaume Grossetie
+    links:
+      - label: release notes
+        url: https://github.com/asciidoctor/asciidoctor.js/releases/tag/v2.0.0
+  - date: 2019-08-29
+    lane: asciidoctor
+    title: Asciidoctor gem downloaded over 5 million times
+  - date: 2020-02-11
+    lane: ecosystem
+    title: Asciidoctor PDF 1.5.0 released
+    links:
+      - label: release notes
+        url: https://github.com/asciidoctor/asciidoctor-pdf/releases/tag/v1.5.0
+  - date: 2021-10-17
+    lane: asciidoc-py
+    title: AsciiDoc.py 10.0.0 released
+    links:
+      - label: release notes
+        url: https://github.com/asciidoc-py/asciidoc-py/releases/tag/10.0.0
+  - date: 2022-05-18
+    lane: ecosystem
+    title: Asciidoctor PDF 2.0.0 released
+    links:
+      - label: release notes
+        url: https://github.com/asciidoctor/asciidoctor-pdf/releases/tag/v2.0.0
+  - date: 2022-10-17
+    lane: asciidoc
+    title: AsciiDoc TCK project created at the Eclipse Foundation
+    description: The Technology Compatibility Kit is used to verify that an implementation is compatible with the AsciiDoc Language specification.
+    links:
+      - label: asciidoc-tck
+        url: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-tck
+  - date: 2023-02-24
+    lane: asciidoctor
+    title: Asciidoctor gem downloaded over 25 million times
+  - date: 2023-04-02
+    lane: asciidoc
+    title: First milestone build of the AsciiDoc Language specification (0.1.0)
+    highlight: true
+    links:
+      - label: release
+        url: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/releases/0.1.0
+  - date: 2023-06-24
+    lane: asciidoctor-js
+    title: Asciidoctor.js 3.0.0 released
+    by: Guillaume Grossetie
+  - date: 2023-06-28
+    lane: asciidoc
+    title: Second milestone build of the AsciiDoc Language specification (0.2.0)
+    links:
+      - label: release
+        url: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/releases/0.2.0
+  - date: 2024-02-29
+    lane: asciidoc
+    title: Third milestone build of the AsciiDoc Language specification (0.3.0)
+    links:
+      - label: release
+        url: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/releases/0.3.0
+  - date: 2024-08-25
+    lane: asciidoctorj
+    title: AsciidoctorJ 3.0.0 released
+    links:
+      - label: release notes
+        url: https://github.com/asciidoctor/asciidoctorj/releases/tag/v3.0.0
+  - date: 2025-06-25
+    lane: asciidoctor-js
+    title: Asciidoctor.js downloaded over 10 million times on npm
+    description: Downloads of the @asciidoctor/core package, as reported by the npm registry.
+  - date: 2025-07-16
+    lane: asciidoctor
+    title: Asciidoctor gem downloaded over 50 million times
+    highlight: true
+  - date: 2026-06-22
+    lane: asciidoctor-js
+    title: Asciidoctor.js 4.0.0 released, a native JavaScript implementation
+    description: Asciidoctor.js no longer relies on Opal and on the Ruby code base of Asciidoctor.
+    highlight: true
+    links:
+      - label: release notes
+        url: https://github.com/asciidoctor/asciidoctor.js/releases/tag/v4.0.0
+  - date: 2026-11-10
+    lane: asciidoctorj
+    title: Pure Java implementation of Asciidoctor added to AsciidoctorJ
+    description: A port of Asciidoctor to Java that implements the same API as the JRuby implementation, without requiring JRuby.
+    by: Guillaume Grossetie
+    highlight: true
+    links:
+      - label: pull request
+        url: https://github.com/asciidoctor/asciidoctorj/pull/1324
+
+  - date: 2022-04-20
+    lane: asciidoc
+    title: asciidoc.org relaunched
+    description: >-
+      The site now reflects the current status and direction of AsciiDoc under the governance
+      of the AsciiDoc Working Group.
+    links:
+      - label: asciidoc.org
+        url: https://asciidoc.org
